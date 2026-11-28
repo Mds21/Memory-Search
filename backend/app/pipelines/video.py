@@ -1,5 +1,4 @@
 import json
-import shutil
 import subprocess
 import tempfile
 from datetime import datetime, timezone
@@ -9,6 +8,7 @@ from PIL import Image
 from sqlalchemy.orm import Session
 
 from .. import geo
+from ..tools import find as find_tool
 from ..adapters import registry
 from ..config import get_settings
 from ..models import Asset
@@ -16,12 +16,17 @@ from .common import add_chunk, clear_derived, date_from_filename, detect_lang, u
 from .photo import describe_and_index, make_thumbs
 
 
+
+def _tool(name: str) -> str:
+    """Full path of ffmpeg/ffprobe, found like the OCR tools (PATH or the usual install folders)."""
+    return find_tool(name) or name
+
 def _run(cmd: list[str], timeout: int = 600) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
 
 
 def probe(path: Path) -> dict:
-    r = _run(["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", str(path)])
+    r = _run([_tool("ffprobe"), "-v", "error", "-print_format", "json", "-show_format", "-show_streams", str(path)])
     if r.returncode != 0:
         raise ValueError("Cannot read video: " + (r.stderr.strip().splitlines() or ["ffprobe failed"])[-1])
     return json.loads(r.stdout)
@@ -36,12 +41,12 @@ def _iso6709(s: str) -> tuple[float, float] | None:
 def frame_at(path: Path, t: float) -> Image.Image | None:
     with tempfile.TemporaryDirectory() as td:
         out = Path(td) / "f.jpg"
-        _run(["ffmpeg", "-y", "-ss", f"{t:.2f}", "-i", str(path), "-frames:v", "1", "-q:v", "3", str(out)], 120)
+        _run([_tool("ffmpeg"), "-y", "-ss", f"{t:.2f}", "-i", str(path), "-frames:v", "1", "-q:v", "3", str(out)], 120)
         return Image.open(out).convert("RGB") if out.exists() else None
 
 
 def ingest_video(db: Session, asset: Asset, src: Path) -> None:
-    if not shutil.which("ffmpeg"):
+    if not find_tool("ffmpeg"):
         raise ValueError("ffmpeg is not installed")
     cfg = get_settings()
     store = registry.store()
@@ -81,7 +86,7 @@ def ingest_video(db: Session, asset: Asset, src: Path) -> None:
         db.commit()
         with tempfile.TemporaryDirectory() as td:
             out = Path(td) / "proxy.mp4"
-            r = _run(["ffmpeg", "-y", "-i", str(src), "-vf", "scale='min(1280,iw)':-2", "-c:v", "libx264", "-preset", "veryfast",
+            r = _run([_tool("ffmpeg"), "-y", "-i", str(src), "-vf", "scale='min(1280,iw)':-2", "-c:v", "libx264", "-preset", "veryfast",
                       "-crf", "28", "-c:a", "aac", "-movflags", "+faststart", str(out)], 3600)
             if r.returncode == 0 and out.exists():
                 store.put_file(f"{base}/proxy.mp4", out)
@@ -106,7 +111,7 @@ def ingest_video(db: Session, asset: Asset, src: Path) -> None:
     if has_audio:
         with tempfile.TemporaryDirectory() as td:
             wav = Path(td) / "a.wav"
-            _run(["ffmpeg", "-y", "-i", str(src), "-vn", "-ac", "1", "-ar", "16000", str(wav)], 1800)
+            _run([_tool("ffmpeg"), "-y", "-i", str(src), "-vn", "-ac", "1", "-ar", "16000", str(wav)], 1800)
             if wav.exists():
                 tr = registry.stt().transcribe(wav)
                 asset.language = tr.language

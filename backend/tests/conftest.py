@@ -14,6 +14,7 @@ os.environ["WORKER_CONCURRENCY"] = "2"
 os.environ["LLM"] = "extractive"  # never call a real model (local Ollama or a cloud API) from tests
 os.environ["GROQ_API_KEY"] = ""
 os.environ["IMAGE_EMBEDDER"] = "none"  # the CLIP model is large; search falls back to text and tags in tests
+os.environ["STT"] = "none"  # Whisper downloads ~480 MB; video tests cover frames, tags and the pipeline without it
 
 import pytest
 from fastapi.testclient import TestClient

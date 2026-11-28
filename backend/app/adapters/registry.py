@@ -99,10 +99,27 @@ def llm() -> LLM:
     return ExtractiveLLM()
 
 
-@lru_cache
+_stt_lock = threading.Lock()
+_stt: dict = {}
+
+
 def stt() -> STT:
-    kind, arg = _split(get_settings().stt)
-    return FasterWhisperSTT(arg or "small") if kind == "faster_whisper" else NoSTT()
+    """Speech-to-text for videos, loaded once (both workers may ask at the same moment, as with the image model).
+    STT=faster_whisper:<size> picks a Whisper size; STT=auto uses faster-whisper "small" when it is installed;
+    STT=none (or anything else) turns transcription off."""
+    if "m" in _stt:
+        return _stt["m"]
+    with _stt_lock:
+        if "m" not in _stt:
+            kind, arg = _split(get_settings().stt)
+            model = None
+            if kind in ("faster_whisper", "auto"):
+                try:
+                    model = FasterWhisperSTT(arg or "small")
+                except ImportError:  # optional package not installed: videos still get frames, tags and OCR
+                    model = None
+            _stt["m"] = model or NoSTT()
+        return _stt["m"]
 
 
 @lru_cache
