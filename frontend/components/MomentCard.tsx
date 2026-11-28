@@ -41,9 +41,9 @@ export default function MomentCard({ m, size = "story" }: { m: Moment; size?: "s
           {m.preview.slice(0, 3).map((p) => p.thumb_url && <img key={p.asset_id} src={abs(p.thumb_url)} alt="" className="h-9 w-9 rounded-sm border border-white/30 object-cover" />)}
         </span>)}
       <span className="absolute inset-x-0 bottom-0 p-5 text-white">
-        <span className={`block font-medium uppercase leading-tight tracking-[0.1em] ${size === "wide" ? "text-[22px]" : "text-[15px]"}`}>{m.title}</span>
+        <span className={`block font-display font-bold leading-tight tracking-display ${size === "wide" ? "text-[26px]" : "text-[18px]"}`}>{m.title}</span>
         <span className="bar mt-3" aria-hidden />
-        <span className="mt-3 block truncate text-[11px] uppercase tracking-label text-white/70">{m.subtitle}</span>
+        <span className="mt-2 block truncate text-[13px] text-white/75">{m.subtitle}</span>
       </span>
     </Link>
   );

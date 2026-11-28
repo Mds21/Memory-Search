@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { Spinner } from "./ui";
+import SectionBand from "./SectionBand";
 
 export interface ChatSummary { id: string; title: string | null; updated_at: string; messages?: number }
 
@@ -59,11 +60,7 @@ export default function RecentChats() {
   if (!items?.length) return null;
   return (
     <section className="mt-16">
-      <div className="mb-6 flex items-end gap-4">
-        <div><h2 className="text-[13px] font-medium uppercase tracking-label">{t("chat.recent")}</h2><span className="bar mt-2.5" aria-hidden /></div>
-        <span className="flex-1" />
-        <Link href="/search" className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-label text-ink-mute transition-colors hover:text-ink">{t("search.new")}<ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} /></Link>
-      </div>
+      <SectionBand title={t("chat.recent")} href="/search" link={t("search.new")} />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.slice(0, 6).map((c) => (
           <Link key={c.id} href={`/search?c=${c.id}`} className="group flex items-center gap-3 rounded border border-paper-line bg-paper-card px-4 py-3.5 transition-colors hover:border-tide/50">

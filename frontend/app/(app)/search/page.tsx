@@ -29,7 +29,7 @@ const cleanText = (s: string) => s.replace(/\s*\[(?:the\s+)?library[_ ]overview\
 function Typing() {
   return (
     <span className="inline-flex items-center gap-1 py-2" aria-label="…">
-      {[0, 150, 300].map((d) => <span key={d} className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink-mute" style={{ animationDelay: `${d}ms` }} />)}
+      {[0, 150, 300].map((d) => <span key={d} className="h-1.5 w-1.5 animate-pulse bg-ink-mute" style={{ animationDelay: `${d}ms` }} />)}
     </span>);
 }
 
@@ -182,7 +182,7 @@ function SearchView() {
           </div>
         </div>
         {showRecent && (
-          <div className="absolute inset-x-3 top-14 z-20 animate-rise rounded-xl border border-paper-line bg-paper-card p-2 shadow-lift lg:inset-x-0" role="dialog" aria-label={t("chat.recent")}>
+          <div className="absolute inset-x-3 top-14 z-20 animate-rise border border-paper-line bg-paper-card p-2 shadow-lift lg:inset-x-0" role="dialog" aria-label={t("chat.recent")}>
             <div className="mb-1 flex items-center justify-between px-3 pt-1"><p className="label">{t("chat.recent")}</p>
               <button className="btn-ghost !h-8 !w-8 !p-0" onClick={() => setShowRecent(false)} aria-label={t("common.close")}><X className="h-4 w-4" strokeWidth={1.5} /></button></div>
             <div className="max-h-[55vh] overflow-y-auto"><RecentChatsList items={chats.items} activeId={cid} onOpen={openChat} onDelete={removeChat} /></div>
@@ -191,25 +191,25 @@ function SearchView() {
         <div ref={scroller} className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 lg:px-1" aria-live="polite">
           {msgs.length === 0 ? (
             <div className="mx-auto flex min-h-full max-w-md flex-col justify-end pb-2 lg:justify-center lg:pb-6">
-              <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-tide-soft text-tide"><Sparkles className="h-5 w-5" strokeWidth={1.75} /></span>
-              <h2 className="text-2xl font-light uppercase tracking-display text-ink">{firstName ? `${t("chat.hello")}, ${firstName}` : t("chat.hello")}</h2>
+              <span className="mb-5 flex h-11 w-11 items-center justify-center bg-ink text-paper"><Sparkles className="h-5 w-5" strokeWidth={1.75} /></span>
+              <h2 className="font-display text-[30px] font-bold leading-tight tracking-display text-ink">{firstName ? `${t("chat.hello")}, ${firstName}` : t("chat.hello")}</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-soft sm:text-sm">{t("chat.intro")}</p>
               {starters.length > 0 && (
                 <div className="mt-6 flex flex-wrap gap-2 sm:grid sm:grid-cols-2">
                   {starters.map((s) => (
                     <button key={s} onClick={() => send(s)}
-                      className="rounded-full border border-paper-line bg-paper-card px-4 py-2 text-left text-[14px] text-ink-soft transition-colors hover:border-tide/50 hover:text-ink active:bg-paper-sunk sm:rounded-xl sm:py-3 sm:text-[13px]">{s}</button>))}
+                      className="rounded-full border border-paper-line bg-paper-card px-4 py-2 text-left text-[14px] text-ink-soft transition-colors hover:border-tide/50 hover:text-ink active:bg-paper-sunk sm:py-3 sm:text-[13px]">{s}</button>))}
                 </div>)}
             </div>
           ) : (
             <div className="space-y-6">
               {msgs.filter((m) => m.role === "user" || m.streaming || m.text || m.error).map((m) => m.role === "user" ? (
                 <div key={m.id} className="flex justify-end">
-                  <div className="max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] rounded-br-md bg-tide-soft px-4 py-2.5 text-[15px] leading-relaxed text-ink sm:text-[14px]">{m.text}</div>
+                  <div className="max-w-[85%] whitespace-pre-wrap bg-tide-soft px-4 py-2.5 text-[15px] leading-relaxed text-ink sm:text-[14px]">{m.text}</div>
                 </div>
               ) : (
                 <div key={m.id} className="flex gap-3">
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-tide-soft text-tide" aria-hidden><Sparkles className="h-3.5 w-3.5" strokeWidth={2} /></span>
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center bg-ink text-paper" aria-hidden><Sparkles className="h-3.5 w-3.5" strokeWidth={2} /></span>
                   <div className="min-w-0 flex-1 text-[15px] leading-relaxed text-ink sm:text-[14px]">
                     {m.streaming && !m.text ? <Typing /> : m.error ? (
                       <div className="rounded-xl border border-danger/30 bg-danger-soft px-4 py-3 text-danger">
@@ -219,7 +219,7 @@ function SearchView() {
                     ) : <RichText text={cleanText(m.text)} cite={citeLink(m)} />}
 
                     {m.files && m.files.length > 0 && (
-                      <div className="mt-4 space-y-2 rounded-xl border border-paper-line bg-paper-card/60 p-2">
+                      <div className="mt-4 space-y-2 border border-paper-line bg-paper-card/60 p-2">
                         <p className="label px-2 pt-1">{t("chat.files")} <span className="tabular-nums text-ink-faint">{m.files.length}</span></p>
                         {m.files.map((f) => {
                           const c = m.citations?.find((x) => x.asset_id === f.asset_id);
@@ -247,8 +247,8 @@ function SearchView() {
         </div>
 
         <div className="space-y-2 px-3 pb-3 pt-1 lg:px-0 lg:pb-0">
-          {results !== null && count > 0 && (
-            <button onClick={() => setSheet(true)} className="mx-auto flex items-center gap-2 rounded-full border border-paper-line bg-paper-card px-4 py-1.5 text-[13px] text-ink-soft shadow-soft lg:hidden">
+          {parsed && results !== null && (
+            <button onClick={() => setSheet(true)} className="mx-auto flex items-center gap-2 border border-paper-line bg-paper-card px-4 py-1.5 text-[13px] text-ink-soft shadow-soft lg:hidden">
               <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.75} />{count} {count === 1 ? t("search.matches").replace(/^matches$/, "match") : t("search.matches")}<ChevronUp className="h-3.5 w-3.5" /></button>)}
           <ChatComposer value={q} onChange={setQ} onSend={send} onStop={stop} busy={busy} autoFocus />
         </div>
@@ -260,7 +260,7 @@ function SearchView() {
         <div className="fixed inset-0 z-50 flex items-end bg-night/60 lg:hidden" role="dialog" aria-modal aria-label={t("chat.allMatches")} onClick={() => setSheet(false)}>
           <div className="max-h-[85dvh] w-full animate-rise overflow-y-auto rounded-t-2xl bg-paper px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-3" onClick={(e) => e.stopPropagation()}>
             <div className="sticky top-0 z-10 -mx-4 mb-3 flex items-center justify-between bg-paper px-4 pb-2 pt-1">
-              <span className="mx-auto h-1 w-10 rounded-full bg-paper-line" aria-hidden />
+              <span className="mx-auto h-1 w-10 bg-paper-line" aria-hidden />
               <button className="btn-ghost absolute right-2 top-0 !h-9 !w-9 !p-0" onClick={() => setSheet(false)} aria-label={t("common.close")}><X className="h-4 w-4" /></button>
             </div>
             {matches}

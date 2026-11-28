@@ -31,7 +31,7 @@ export default function SearchBar({ value, onChange, onSubmit, placeholder, auto
   return (
     <div className="relative">
       <form onSubmit={(e) => { e.preventDefault(); submit(hi >= 0 ? sugs[hi].text : value); }}
-        className={`flex items-center gap-2 rounded-full border border-paper-line bg-paper-card transition-[border-color,box-shadow] focus-within:border-tide/80 ${large ? "h-14 pl-5 pr-2" : "h-11 pl-4 pr-1.5"}`}>
+        className={`flex items-center gap-2 border border-paper-line bg-paper-card transition-[border-color,box-shadow] focus-within:border-ink/70 ${large ? "h-14 pl-5 pr-2" : "h-11 pl-4 pr-1.5"}`}>
         <SearchIcon className={`${large ? "h-5 w-5" : "h-4 w-4"} shrink-0 text-ink-mute`} strokeWidth={1.75} aria-hidden />
         <input ref={ref} value={value} onChange={(e) => { onChange(e.target.value); setOpen(true); }} onFocus={() => value && setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 120)}
           onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setHi((h) => Math.min(h + 1, sugs.length - 1)); } else if (e.key === "ArrowUp") { e.preventDefault(); setHi((h) => Math.max(h - 1, -1)); } else if (e.key === "Escape") setOpen(false); }}

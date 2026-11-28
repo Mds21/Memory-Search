@@ -76,10 +76,10 @@ export default function GoogleButton({ onCredential }: { onCredential: (credenti
       <div className="group relative h-10 w-full">
         <button type="button" disabled={clientId === undefined} tabIndex={rendered ? -1 : 0} aria-hidden={rendered || undefined}
           onClick={() => setNote(clientId ? t("auth.googleOffline") : t("auth.googleOff"))}
-          className="flex h-10 w-full items-center justify-center gap-3 rounded-full border border-paper-line bg-paper-card text-[13px] font-medium text-ink transition-colors group-hover:border-ink-faint group-hover:bg-paper-sunk group-focus-within:ring-2 group-focus-within:ring-tide/60 disabled:opacity-60">
+          className="flex h-10 w-full items-center justify-center gap-3 border border-paper-line bg-paper-card text-[13px] font-medium text-ink transition-colors group-hover:border-ink-faint group-hover:bg-paper-sunk group-focus-within:ring-2 group-focus-within:ring-tide/60 disabled:opacity-60">
           <GoogleG />{t("auth.google")}
         </button>
-        <div ref={box} title={t("auth.google")} className={`absolute inset-0 overflow-hidden rounded-full opacity-[0.011] [color-scheme:light] ${rendered ? "" : "pointer-events-none"}`} />
+        <div ref={box} title={t("auth.google")} className={`absolute inset-0 overflow-hidden opacity-[0.011] [color-scheme:light] ${rendered ? "" : "pointer-events-none"}`} />
       </div>
       {note && <p role="status" className="rounded bg-paper-sunk px-3 py-2 text-center text-xs leading-relaxed text-ink-soft">{note}</p>}
     </div>

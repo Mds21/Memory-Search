@@ -24,3 +24,14 @@ Decorative background photos for the home page and sign-in screen. Downloaded fr
 | memory-18.jpg | Elias Carlsson | https://unsplash.com/photos/wSb8d-ke5-4 |
 | memory-19.jpg | Diogo Tavares | https://unsplash.com/photos/PFZTiiJnjag |
 | memory-20.jpg | Philipp Reiner | https://unsplash.com/photos/qPJ6eRAMmCM |
+| hero-01.jpg | Alexander Shustov | https://unsplash.com/photos/2FrX56QL7P8 (larger copy of memory-02) |
+| hero-02.jpg | Charlie Foster | https://unsplash.com/photos/A88emaZe7d8 (larger copy of memory-03) |
+| hero-03.jpg | Matthew Skinner | https://unsplash.com/photos/t05kfHeygbE (full-size copy of memory-17) |
+
+The hero-*.jpg files are the home page's photo collage. It always uses these stock photos, never a person's own uploads:
+people upload any size or kind of image, and their own photos belong in their library and moments.
+
+| doc-01.jpg | Drawn for this project | A fictional rental agreement page (invented names and amounts), styled as a phone photo |
+| doc-02.jpg | Drawn for this project | A fictional boarding pass (invented passenger, flight and barcode), styled as a phone photo |
+
+The doc-*.jpg files show what documents look like in the app. Everything on them is made up: no real person, document or ticket.

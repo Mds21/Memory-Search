@@ -30,12 +30,12 @@ export default function QueryChips({ parsed, onChange }: { parsed: Parsed; onCha
       {f.tags.map((tg) => <Chip key={tg} icon={Tag} label={tg} onRemove={() => set({ tags: f.tags.filter((x) => x !== tg) })} />)}
       <button className="chip hover:bg-paper-sunk" onClick={() => setOpen((o) => !o)} aria-expanded={open}><Plus className="h-3.5 w-3.5" />{t("search.addFilter")}</button>
       {open && (
-        <div className="absolute left-0 top-full z-20 mt-2 w-72 space-y-3 rounded-xl border border-paper-line bg-paper-card p-3 shadow-lift">
-          <div className="flex gap-1.5">{(["photo", "video", "document"] as Kind[]).map((k) => { const I = KIND_ICON[k]; return (
-            <button key={k} onClick={() => toggle(k)} className={`chip ${f.kinds.includes(k) ? "chip-on" : ""}`}><I className="h-3.5 w-3.5" />{t(KIND_KEY[k])}</button>); })}</div>
+        <div className="absolute left-0 top-full z-20 mt-2 w-[min(22rem,calc(100vw-2rem))] space-y-3 rounded-xl border border-paper-line bg-paper-card p-3 shadow-lift">
+          <div className="grid grid-cols-3 gap-1.5">{(["photo", "video", "document"] as Kind[]).map((k) => { const I = KIND_ICON[k]; return (
+            <button key={k} onClick={() => toggle(k)} className={`chip min-w-0 justify-center !px-2 ${f.kinds.includes(k) ? "chip-on" : ""}`}><I className="hidden h-3.5 w-3.5 shrink-0 sm:block" /><span className="truncate">{t(KIND_KEY[k])}</span></button>); })}</div>
           <div className="grid grid-cols-2 gap-2">
-            <label className="text-xs text-ink-mute">{t("search.from")}<input type="date" className="input mt-1" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
-            <label className="text-xs text-ink-mute">{t("search.to")}<input type="date" className="input mt-1" value={to} onChange={(e) => setTo(e.target.value)} /></label>
+            <label className="min-w-0 text-xs text-ink-mute">{t("search.from")}<input type="date" className="input mt-1 w-full min-w-0 !px-3" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+            <label className="min-w-0 text-xs text-ink-mute">{t("search.to")}<input type="date" className="input mt-1 w-full min-w-0 !px-3" value={to} onChange={(e) => setTo(e.target.value)} /></label>
           </div>
           <label className="block text-xs text-ink-mute">{t("search.place")}<input className="input mt-1" value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Goa" /></label>
           <button className="btn-primary w-full" onClick={() => { set({ date_from: from || f.date_from, date_to: to || f.date_to, place: place.trim() || f.place }); setOpen(false); setFrom(""); setTo(""); setPlace(""); }}>{t("search.apply")}</button>

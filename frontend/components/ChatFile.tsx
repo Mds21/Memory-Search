@@ -18,7 +18,7 @@ export default function ChatFile({ asset: a, label, onView }: { asset: Asset; la
         className="relative h-14 w-14 shrink-0 overflow-hidden rounded-sm bg-paper-sunk">
         {a.thumb_url ? <img src={abs(a.thumb_url)} alt="" className={`h-full w-full object-cover ${a.kind === "document" ? "object-top" : ""}`} />
           : <span className="flex h-full items-center justify-center text-ink-faint"><Kind className="h-5 w-5" strokeWidth={1.5} /></span>}
-        {label && <span className="absolute left-1 top-1 rounded-sm bg-night/75 px-1 font-mono text-[10px] text-[#d8b65a]">{label}</span>}
+        {label && <span className="absolute left-1 top-1 bg-black/80 px-1 text-[10px] font-semibold text-white">{label}</span>}
       </button>
       <div className="min-w-0 flex-1">
         <p className="flex items-start gap-1.5 text-[13px] font-medium leading-snug"><Kind className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-mute" strokeWidth={1.5} /><span className="line-clamp-2 break-words" title={a.title}>{nameOf(a)}</span></p>
