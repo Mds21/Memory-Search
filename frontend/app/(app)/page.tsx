@@ -66,7 +66,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1440px] gap-12 px-4 pb-14 pt-8 sm:px-8 sm:pb-20 sm:pt-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div className="min-w-0 animate-rise">
             <FitText max={128} fill={0.62} className="-ml-1 select-none px-[0.06em] font-script font-normal leading-[1.2] text-ink">Enqora</FitText>
-            <h1 className="h-display mt-6 max-w-xl text-[30px] leading-[1.08] sm:text-[40px]">{t("home.title")}</h1>
+            <h1 className="h-display mt-6 max-w-xl text-[30px] leading-[1.08] [text-wrap:balance] sm:text-[40px]">{t("home.title")}</h1>
             <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-ink-soft">{t("auth.tagline")}. {t("home.emptyBody")}</p>
             <div className="mt-8 max-w-xl"><SearchBar large value={q} onChange={setQ} onSubmit={go} placeholder={t("home.placeholder")} autoFocus /></div>
             <ul className="mt-5 max-w-xl border-t border-paper-line" aria-label={t("home.try")}>
