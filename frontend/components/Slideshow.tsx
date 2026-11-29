@@ -65,8 +65,8 @@ export default function Slideshow({ items, title, start = 0, onClose }: { items:
       <div className="relative flex min-h-0 flex-1 items-center justify-center">
         {src ? <img key={a.asset_id} src={src} alt={a.caption_user || a.title} className="max-h-full max-w-full animate-[slide-in_600ms_ease-out] object-contain" />
           : <span className="flex flex-col items-center gap-3 text-white/60">{a.kind === "document" ? <FileText className="h-12 w-12" strokeWidth={1} /> : <Film className="h-12 w-12" strokeWidth={1} />}{a.title}</span>}
-        <button aria-label="Previous" onClick={() => go(-1)} className="absolute inset-y-0 left-0 w-1/3 cursor-w-resize" />
-        <button aria-label="Next" onClick={() => go(1)} className="absolute inset-y-0 right-0 w-2/3 cursor-e-resize" />
+        <button aria-label={t("a11y.prev")} onClick={() => go(-1)} className="absolute inset-y-0 left-0 w-1/3 cursor-w-resize" />
+        <button aria-label={t("a11y.next")} onClick={() => go(1)} className="absolute inset-y-0 right-0 w-2/3 cursor-e-resize" />
       </div>
 
       <div className="pointer-events-none px-6 pb-6 pt-3">

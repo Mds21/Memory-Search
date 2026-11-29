@@ -150,8 +150,8 @@ def export(u: User = Depends(current_user), db: Session = Depends(get_db)):
     }
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("smriti-export.json", json.dumps(data, indent=2, ensure_ascii=False))
-    return Response(buf.getvalue(), media_type="application/zip", headers={"Content-Disposition": 'attachment; filename="smriti-export.zip"'})
+        z.writestr("enqora-export.json", json.dumps(data, indent=2, ensure_ascii=False))
+    return Response(buf.getvalue(), media_type="application/zip", headers={"Content-Disposition": 'attachment; filename="enqora-export.zip"'})
 
 
 @router.delete("/me", status_code=204)

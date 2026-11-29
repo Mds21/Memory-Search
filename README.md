@@ -1,9 +1,9 @@
-# Smriti — personal memory & document search
+# Enqora — personal memory & document search
 
 Search your photos, videos and documents by describing them, in English, Hindi, Marathi, Tamil or Spanish. Ask questions about your documents and get answers with citations. Everything runs locally and offline by default; paid or heavier models plug in later through environment variables.
 
 ```
-smriti/
+enqora/
 ├── backend/    FastAPI service (REST + SSE), SQLite, in-process workers   → :8000
 ├── frontend/   Next.js 14 + Tailwind UI (separate service)                → :3000
 ├── docs/       Statement of Work (.docx) and agent-readable technical spec

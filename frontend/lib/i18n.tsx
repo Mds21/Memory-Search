@@ -4,6 +4,7 @@ import { MESSAGES } from "./messages";
 
 interface I18n { lang: string; setLang: (l: string) => void; t: (key: string, vars?: Record<string, string | number>) => string }
 const Ctx = createContext<I18n>({ lang: "en", setLang: () => {}, t: (k) => k });
+// Stored under the app's earlier name so existing sign-ins and preferences carry over.
 const KEY = "smriti.lang";
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {

@@ -10,8 +10,8 @@ const Ctx = createContext<AuthCtx>(null as unknown as AuthCtx);
 async function authCall(path: string, body: object) {
   let res: Response;
   try { res = await fetch(`${API}${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
-  catch { server.set(false); throw new Error("Can't reach your Memory Search server. Your files are safe; try again in a minute."); }
-  if (UNREACHABLE.has(res.status)) { server.set(false); throw new Error("Can't reach your Memory Search server. Your files are safe; try again in a minute."); }
+  catch { server.set(false); throw new Error("server.offline"); }
+  if (UNREACHABLE.has(res.status)) { server.set(false); throw new Error("server.offline"); }
   server.set(true);
   const d = await res.json().catch(() => ({}));
   if (!res.ok) {

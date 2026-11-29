@@ -13,9 +13,9 @@ export default function ChatComposer({ value, onChange, onSend, onStop, busy, au
 
   useEffect(() => {
     const f = () => ref.current?.focus();
-    window.addEventListener("smriti:focus-search", f);
+    window.addEventListener("enqora:focus-search", f);
     if (autoFocus && window.matchMedia("(pointer: fine)").matches) ref.current?.focus(); // phones: don't pop the keyboard
-    return () => window.removeEventListener("smriti:focus-search", f);
+    return () => window.removeEventListener("enqora:focus-search", f);
   }, [autoFocus]);
 
   useEffect(() => {

@@ -2,7 +2,7 @@
 was uploaded with; these are optional conversions offered next to it.
 
 photo    -> jpg, png, webp, gif, bmp, tif, pdf (Pillow, HEIC/AVIF in too; EXIF rotation applied, transparency flattened onto white where needed)
-document -> txt, docx (the text Smriti extracted: document text, OCR and transcripts, in page order)
+document -> txt, docx (the text Enqora extracted: document text, OCR and transcripts, in page order)
 video    -> mp4 (the browser-friendly copy made during processing, when there is one)
 """
 from __future__ import annotations

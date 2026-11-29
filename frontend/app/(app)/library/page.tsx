@@ -47,7 +47,7 @@ export default function Library() {
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div><h1 className="h-page">{t("lib.title")} <span className="ml-2 text-[14px] tabular-nums tracking-normal text-ink-faint">{total}</span></h1></div>
         <div className="flex items-center gap-2">
-          <button className="btn-ghost !h-10 !w-10 !p-0" onClick={() => setGrid((g) => !g)} aria-label="Toggle layout">{grid ? <Rows3 className="h-4 w-4" strokeWidth={1.5} /> : <LayoutGrid className="h-4 w-4" strokeWidth={1.5} />}</button>
+          <button className="btn-ghost !h-10 !w-10 !p-0" onClick={() => setGrid((g) => !g)} aria-label={t("a11y.layout")}>{grid ? <Rows3 className="h-4 w-4" strokeWidth={1.5} /> : <LayoutGrid className="h-4 w-4" strokeWidth={1.5} />}</button>
           <button className={sel ? "btn-outline" : "btn-primary"} onClick={() => setSel(sel ? null : new Set())}>{sel ? t("lib.cancel") : t("lib.select")}</button>
         </div>
       </div>

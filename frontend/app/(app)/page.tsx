@@ -28,11 +28,11 @@ const EXAMPLES: Record<string, string[]> = {
  *  photos and documents drawn for the app with invented details, never a person's own uploads (those live in their
  *  library and moments). Credits: public/stock/CREDITS.md. */
 const PRINTS: { src: string; kind: "moment" | "document"; label: string; box: string; pos?: string }[] = [
-  { src: "/stock/hero-01.jpg", kind: "moment", label: "Golden hour", box: "left-[2%] top-[3%] w-[50%] aspect-[4/5] -rotate-[5deg] z-10", pos: "object-[30%_50%]" },
-  { src: "/stock/doc-01.jpg", kind: "document", label: "Rental agreement", box: "right-[3%] top-0 w-[44%] aspect-[3/4] rotate-[4deg] z-20", pos: "object-[40%_42%]" },
-  { src: "/stock/hero-02.jpg", kind: "moment", label: "On this day", box: "left-[24%] top-[42%] w-[46%] aspect-[4/3] rotate-[2deg] z-30" },
-  { src: "/stock/doc-02.jpg", kind: "document", label: "Boarding pass", box: "right-0 top-[57%] w-[42%] aspect-[4/3] -rotate-[3deg] z-40", pos: "object-[58%_44%]" },
-  { src: "/stock/hero-03.jpg", kind: "moment", label: "Old town nights", box: "bottom-[1%] left-0 w-[28%] aspect-[3/4] -rotate-[2deg] z-20", pos: "object-[50%_60%]" },
+  { src: "/stock/hero-01.jpg", kind: "moment", label: "print.golden", box: "left-[2%] top-[3%] w-[50%] aspect-[4/5] -rotate-[5deg] z-10", pos: "object-[30%_50%]" },
+  { src: "/stock/doc-01.jpg", kind: "document", label: "print.rental", box: "right-[3%] top-0 w-[44%] aspect-[3/4] rotate-[4deg] z-20", pos: "object-[40%_42%]" },
+  { src: "/stock/hero-02.jpg", kind: "moment", label: "mo.onThisDay", box: "left-[24%] top-[42%] w-[46%] aspect-[4/3] rotate-[2deg] z-30" },
+  { src: "/stock/doc-02.jpg", kind: "document", label: "print.boarding", box: "right-0 top-[57%] w-[42%] aspect-[4/3] -rotate-[3deg] z-40", pos: "object-[58%_44%]" },
+  { src: "/stock/hero-03.jpg", kind: "moment", label: "print.nights", box: "bottom-[1%] left-0 w-[28%] aspect-[3/4] -rotate-[2deg] z-20", pos: "object-[50%_60%]" },
 ];
 
 export default function Home() {
@@ -65,7 +65,7 @@ export default function Home() {
       <section className="border-b border-paper-line/70">
         <div className="mx-auto grid max-w-[1440px] gap-12 px-4 pb-14 pt-8 sm:px-8 sm:pb-20 sm:pt-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div className="min-w-0 animate-rise">
-            <FitText max={190} fill={0.9} className="-ml-1 select-none px-[0.06em] font-script font-normal leading-[1.2] text-ink">Smriti</FitText>
+            <FitText max={128} fill={0.62} className="-ml-1 select-none px-[0.06em] font-script font-normal leading-[1.2] text-ink">Enqora</FitText>
             <h1 className="h-display mt-6 max-w-xl text-[30px] leading-[1.08] sm:text-[40px]">{t("home.title")}</h1>
             <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-ink-soft">{t("auth.tagline")}. {t("home.emptyBody")}</p>
             <div className="mt-8 max-w-xl"><SearchBar large value={q} onChange={setQ} onSubmit={go} placeholder={t("home.placeholder")} autoFocus /></div>
@@ -91,7 +91,7 @@ export default function Home() {
                   className={`absolute flex flex-col bg-[#f7f5f0] p-[3.5%] pb-0 shadow-[0_22px_45px_-14px_rgba(0,0,0,0.65)] transition-transform duration-500 hover:z-50 hover:rotate-0 hover:scale-[1.04] ${x.box}`}>
                   <img src={x.src} alt="" loading={i < 3 ? "eager" : "lazy"} className={`min-h-0 w-full flex-1 object-cover ${x.pos || "object-center"}`} />
                   <figcaption className="flex items-center gap-1.5 py-[5%] font-display text-[11px] font-semibold leading-none text-neutral-700 sm:text-[13px]">
-                    <Icon className="h-3 w-3 shrink-0 text-neutral-500 sm:h-3.5 sm:w-3.5" strokeWidth={2} /><span className="truncate">{x.label}</span>
+                    <Icon className="h-3 w-3 shrink-0 text-neutral-500 sm:h-3.5 sm:w-3.5" strokeWidth={2} /><span className="truncate">{t(x.label)}</span>
                   </figcaption>
                 </figure>);
             })}

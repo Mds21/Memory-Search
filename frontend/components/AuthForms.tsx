@@ -11,20 +11,21 @@ export type Mode = "in" | "up" | "forgot" | "reset";
 async function post(path: string, body: object) {
   let res: Response;
   try { res = await fetch(`${API}${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
-  catch { throw new Error("Can't reach Memory Search right now. Check that it's running and try again."); }
+  catch { throw new Error("server.offline"); }
   const d = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Please check what you entered and try again.");
+  if (!res.ok) throw new Error(typeof d.detail === "string" ? d.detail : "auth.checkInput");
   return d;
 }
 
 export function PasswordInput({ id, value, onChange, autoComplete, label, hint }: { id: string; value: string; onChange: (v: string) => void; autoComplete: string; label: string; hint?: string }) {
   const [show, setShow] = useState(false);
+  const { t } = useI18n();
   return (
     <div>
       <label className="mb-1 block text-sm font-medium" htmlFor={id}>{label}</label>
       <div className="relative">
         <input id={id} type={show ? "text" : "password"} required className="input pr-11" value={value} onChange={(e) => onChange(e.target.value)} autoComplete={autoComplete} />
-        <button type="button" onClick={() => setShow((s) => !s)} className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg p-2 text-ink-mute hover:text-ink" aria-label={show ? "Hide password" : "Show password"}>
+        <button type="button" onClick={() => setShow((s) => !s)} className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg p-2 text-ink-mute hover:text-ink" aria-label={t(show ? "auth.hidePw" : "auth.showPw")}>
           {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}</button>
       </div>
       {hint && <p className="mt-1 text-xs text-ink-mute">{hint}</p>}

@@ -6,7 +6,7 @@ import tempfile
 import time
 from pathlib import Path
 
-_TMP = tempfile.mkdtemp(prefix="smriti_test_")
+_TMP = tempfile.mkdtemp(prefix="enqora_test_")
 os.environ["DATA_DIR"] = _TMP
 os.environ["DATABASE_URL"] = f"sqlite:///{_TMP}/test.db"
 os.environ["JWT_SECRET"] = "test-secret-test-secret-test-secret-123"
@@ -78,7 +78,7 @@ def client():
 
 @pytest.fixture(scope="session")
 def files():
-    d = Path(tempfile.mkdtemp(prefix="smriti_files_"))
+    d = Path(tempfile.mkdtemp(prefix="enqora_files_"))
     make_photo(d / "IMG_20251224_101200.jpg", (40, 110, 220), "2025:12:24 10:12:00", (15.49, 73.83))   # Goa, blue
     make_photo(d / "sunset_delhi.jpg", (230, 120, 40), "2023:03:05 18:00:00", (28.61, 77.21))          # Delhi, orange
     make_pdf(d / "rental_agreement.pdf", [

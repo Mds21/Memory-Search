@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 
 /** Two themes, dark by default. Anything else saved earlier (an old "system" choice) counts as dark. */
 export type ThemePref = "light" | "dark";
+// Stored under the app's earlier name so existing sign-ins and preferences carry over.
 const KEY = "smriti.theme";
 const read = (v: string | null): ThemePref => (v === "light" ? "light" : "dark");
 

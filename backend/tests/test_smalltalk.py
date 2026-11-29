@@ -24,7 +24,7 @@ def test_searches_are_not_small_talk(msg):
 
 
 def test_persona_replies_use_first_name_and_language():
-    assert reply("greet", "en", "Asha Rao").startswith("Hi Asha! I'm Memory Search")
+    assert reply("greet", "en", "Asha Rao").startswith("Hi Asha! I'm Enqora")
     assert reply("greet", "hi", "").startswith("नमस्ते!")
     assert reply("help", "ta").startswith("I find your photos")  # no Tamil text yet: English
 
@@ -37,7 +37,7 @@ def test_chat_greeting_skips_search(client, alice, library):
     text = client.post(f"{API}/chat", headers=alice, json={"message": "hello!"}).text
     ev = [(b.split("\n")[0][7:], json.loads(b.split("\n")[1][6:])) for b in text.strip().split("\n\n")]
     assert [e for e, _ in ev][0] == "parsed" and not any(e == "results" for e, _ in ev)
-    assert "Memory Search" in "".join(d["text"] for e, d in ev if e == "token")
+    assert "Enqora" in "".join(d["text"] for e, d in ev if e == "token")
     assert next(d for e, d in ev if e == "done")["files"] == []
 
 
@@ -57,4 +57,4 @@ def test_slow_model_falls_back_to_persona(client, alice, monkeypatch):
     monkeypatch.setattr(registry, "llm", lambda: Slow())
     monkeypatch.setattr(chat_router, "FIRST_TOKEN_SECONDS", 0.3)
     text = client.post(f"{API}/chat", headers=alice, json={"message": "who are you?"}).text
-    assert "I'm Memory Search" in text and "too late" not in text
+    assert "I'm Enqora" in text and "too late" not in text

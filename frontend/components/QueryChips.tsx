@@ -22,7 +22,7 @@ export default function QueryChips({ parsed, onChange }: { parsed: Parsed; onCha
   const toggle = (k: Kind) => set({ kinds: f.kinds.includes(k) ? f.kinds.filter((x) => x !== k) : [...f.kinds, k] });
 
   return (
-    <div className="relative flex flex-wrap items-center gap-2" aria-label="Filters">
+    <div className="relative flex flex-wrap items-center gap-2" aria-label={t("lib.filters")}>
       {parsed.semantic_query && <span className="chip"><span className="text-ink-faint">“</span>{parsed.semantic_query}<span className="text-ink-faint">”</span></span>}
       {f.kinds.map((k) => <Chip key={k} icon={KIND_ICON[k]} label={t(KIND_KEY[k])} onRemove={() => toggle(k)} />)}
       {date && <Chip icon={Calendar} label={date} onRemove={() => set({ date_from: null, date_to: null })} />}
@@ -37,7 +37,7 @@ export default function QueryChips({ parsed, onChange }: { parsed: Parsed; onCha
             <label className="min-w-0 text-xs text-ink-mute">{t("search.from")}<input type="date" className="input mt-1 w-full min-w-0 !px-3" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
             <label className="min-w-0 text-xs text-ink-mute">{t("search.to")}<input type="date" className="input mt-1 w-full min-w-0 !px-3" value={to} onChange={(e) => setTo(e.target.value)} /></label>
           </div>
-          <label className="block text-xs text-ink-mute">{t("search.place")}<input className="input mt-1" value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Goa" /></label>
+          <label className="block text-xs text-ink-mute">{t("search.place")}<input className="input mt-1" value={place} onChange={(e) => setPlace(e.target.value)} placeholder={t("sample.goa")} /></label>
           <button className="btn-primary w-full" onClick={() => { set({ date_from: from || f.date_from, date_to: to || f.date_to, place: place.trim() || f.place }); setOpen(false); setFrom(""); setTo(""); setPlace(""); }}>{t("search.apply")}</button>
         </div>)}
     </div>

@@ -19,9 +19,9 @@ def _warm_models():
         ie = registry.image_embedder()
         if ie:
             ie.embed_text(["warm up"])
-            logging.getLogger("smriti").info("image model ready: %s", ie.name)
+            logging.getLogger("enqora").info("image model ready: %s", ie.name)
     except Exception as e:  # noqa: BLE001 - missing optional packages: search falls back to text and tags
-        logging.getLogger("smriti").warning("image model unavailable: %s", e)
+        logging.getLogger("enqora").warning("image model unavailable: %s", e)
 
 
 @asynccontextmanager
@@ -31,11 +31,11 @@ async def lifespan(app: FastAPI):
     threading.Thread(target=_warm_models, name="warm-models", daemon=True).start()
     n = runner.resume_pending()
     if n:
-        logging.getLogger("smriti").info("resumed %s pending assets", n)
+        logging.getLogger("enqora").info("resumed %s pending assets", n)
     yield
 
 
-app = FastAPI(title="Smriti API", version="1.0.0", lifespan=lifespan,
+app = FastAPI(title="Enqora API", version="1.0.0", lifespan=lifespan,
               description="Memory & document search backend. Interactive docs at /docs.")
 _origins = get_settings().origins
 # Auth uses bearer tokens (no cookies), so "*" is safe when set explicitly.

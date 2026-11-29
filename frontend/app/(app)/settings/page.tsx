@@ -23,7 +23,7 @@ export default function Settings() {
   const save = async () => { try { setUser(await api.patch<User>("/me", { display_name: name, timezone: tz })); toast(t("media.saved")); } catch (e: any) { toast(e.message, "error"); } };
   const exportData = async () => {
     const r = await raw("/me/export"); const b = await r.blob(); const u = URL.createObjectURL(b);
-    const a = document.createElement("a"); a.href = u; a.download = "smriti-export.zip"; a.click(); URL.revokeObjectURL(u);
+    const a = document.createElement("a"); a.href = u; a.download = "enqora-export.zip"; a.click(); URL.revokeObjectURL(u);
   };
   const reindex = async () => { try { const r = await api.post<{ queued: number }>("/admin/reindex", { only_failed: true }); toast(`${t("up.queued")}: ${r.queued}`); } catch (e: any) { toast(e.message, "error"); } };
   const del = async () => { if (confirm(t("set.deleteWarn"))) { await api.del("/me"); logout(); } };
@@ -40,7 +40,7 @@ export default function Settings() {
       </section>
       <section className="card p-6"><h2 className="mb-3 text-[13px] font-medium uppercase tracking-label">{t("set.storage")}</h2>
         {!store ? <Spinner /> : (<ul className="space-y-1 text-sm">{store.items.map((i) => <li key={i.kind} className="flex justify-between"><span className="capitalize">{i.kind}s</span><span className="font-mono text-xs tabular-nums text-ink-mute">{i.count} · {fmtBytes(i.bytes)}</span></li>)}
-          <li className="flex justify-between border-t border-paper-line pt-1 font-medium"><span>Total</span><span className="font-mono text-xs tabular-nums">{fmtBytes(bytes)}</span></li></ul>)}</section>
+          <li className="flex justify-between border-t border-paper-line pt-1 font-medium"><span>{t("set.total")}</span><span className="font-mono text-xs tabular-nums">{fmtBytes(bytes)}</span></li></ul>)}</section>
       {store && <section className="card p-6"><h2 className="text-[13px] font-medium uppercase tracking-label">{t("set.models")}</h2><p className="mb-3 text-xs text-ink-mute">{t("set.modelsHint")}</p>
         <dl className="grid grid-cols-[8rem_1fr] gap-y-1 text-sm">{Object.entries(store.adapters).map(([k, v]) => <div key={k} className="contents"><dt className="text-ink-mute">{k}</dt><dd className="font-mono text-xs">{v}</dd></div>)}</dl></section>}
       {user?.is_admin && <GoogleSetup />}

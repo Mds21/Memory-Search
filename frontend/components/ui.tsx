@@ -1,8 +1,12 @@
 "use client";
 import { Loader2, X } from "lucide-react";
 import { useEffect } from "react";
+import { useI18n } from "@/lib/i18n";
 
-export const Spinner = ({ className = "" }: { className?: string }) => <Loader2 className={`h-4 w-4 animate-spin ${className}`} aria-label="Loading" />;
+export function Spinner({ className = "" }: { className?: string }) {
+  const { t } = useI18n();
+  return <Loader2 className={`h-4 w-4 animate-spin ${className}`} aria-label={t("common.loading")} />;
+}
 
 export function Empty({ icon, title, body, action }: { icon?: React.ReactNode; title: string; body?: string; action?: React.ReactNode }) {
   return (
@@ -21,6 +25,7 @@ export function GridSkeleton({ n = 12 }: { n?: number }) {
 }
 
 export function Modal({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; wide?: boolean }) {
+  const { t } = useI18n();
   useEffect(() => {
     if (!open) return;
     const h = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -32,7 +37,7 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-night/40 p-0 backdrop-blur-[2px] sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()} role="dialog" aria-modal aria-label={title}>
       <div className={`max-h-[85vh] w-full overflow-auto animate-rise rounded-t border border-paper-line bg-paper-card p-7 shadow-lift sm:rounded ${wide ? "sm:max-w-2xl" : "sm:max-w-md"}`}>
         <div className="mb-3 flex items-center justify-between"><h2 className="text-[13px] font-medium uppercase tracking-label">{title}</h2>
-          <button className="btn-ghost !p-1.5" onClick={onClose} aria-label="Close"><X className="h-4 w-4" /></button></div>
+          <button className="btn-ghost !p-1.5" onClick={onClose} aria-label={t("common.close")}><X className="h-4 w-4" /></button></div>
         {children}
       </div>
     </div>

@@ -14,7 +14,7 @@ from .document import ingest_document
 from .photo import ingest_photo
 from .video import ingest_video
 
-log = logging.getLogger("smriti.worker")
+log = logging.getLogger("enqora.worker")
 _pool: ThreadPoolExecutor | None = None
 _STAGE = {"photo": ingest_photo, "video": ingest_video, "document": ingest_document}
 

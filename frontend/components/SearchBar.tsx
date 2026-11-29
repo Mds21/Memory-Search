@@ -16,9 +16,9 @@ export default function SearchBar({ value, onChange, onSubmit, placeholder, auto
 
   useEffect(() => {
     const f = () => ref.current?.focus();
-    window.addEventListener("smriti:focus-search", f);
+    window.addEventListener("enqora:focus-search", f);
     if (autoFocus) ref.current?.focus();
-    return () => window.removeEventListener("smriti:focus-search", f);
+    return () => window.removeEventListener("enqora:focus-search", f);
   }, [autoFocus]);
 
   useEffect(() => {

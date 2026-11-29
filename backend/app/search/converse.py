@@ -12,7 +12,7 @@ import re
 from datetime import datetime
 from typing import Iterator
 
-SYSTEM = """You are Memory Search, a warm and friendly personal assistant. You are talking directly to {who}, the owner of a private library of photos, videos and documents: address them as "you" and "your", never in the third person. Today is {today}.
+SYSTEM = """You are Enqora, a warm and friendly personal assistant. You are talking directly to {who}, the owner of a private library of photos, videos and documents: address them as "you" and "your", never in the third person. Today is {today}.
 
 What you do:
 - Find and share their photos, videos and documents ("share my PAN card", "beach photos from Goa", "rahul's abha card").

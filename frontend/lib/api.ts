@@ -9,6 +9,7 @@ function resolveApi(): string {
 }
 export const API = resolveApi();
 export const ORIGIN = new URL(API, "http://localhost").origin;
+// Stored under the app's earlier name so existing sign-ins and preferences carry over.
 const KEY = "smriti.tokens";
 
 export interface Tokens { access_token: string; refresh_token: string }
@@ -59,11 +60,11 @@ export async function raw(path: string, init: RequestInit = {}, retry = true): P
     res = await fetch(API + path, { ...init, headers });
   } catch {
     server.set(false);
-    throw new ApiError(0, "Can't reach your Memory Search server");
+    throw new ApiError(0, "server.offline");
   }
   if (UNREACHABLE.has(res.status)) {
     server.set(false);
-    throw new ApiError(res.status, "Can't reach your Memory Search server");
+    throw new ApiError(res.status, "server.offline");
   }
   server.set(true);
   if (res.status === 401 && retry && (await refresh())) return raw(path, init, false);
@@ -100,15 +101,15 @@ export const api = {
         xhr.upload.onprogress = (e) => e.lengthComputable && onProgress?.(Math.round((e.loaded / e.total) * 100));
         xhr.onload = async () => {
           if (xhr.status === 401 && retry && (await refresh())) return send(false);
-          if (UNREACHABLE.has(xhr.status)) { server.set(false); return reject(new ApiError(xhr.status, "Can't reach your Memory Search server")); }
-          if (xhr.status === 413) return reject(new ApiError(413, "This file is too large to upload through the internet link (limit 100 MB)"));
+          if (UNREACHABLE.has(xhr.status)) { server.set(false); return reject(new ApiError(xhr.status, "server.offline")); }
+          if (xhr.status === 413) return reject(new ApiError(413, "up.tooLarge"));
           server.set(true);
           if (xhr.status >= 200 && xhr.status < 300) return resolve(JSON.parse(xhr.responseText));
           let msg = xhr.statusText;
           try { msg = JSON.parse(xhr.responseText).detail || msg; } catch { /* ignore */ }
           reject(new ApiError(xhr.status, String(msg)));
         };
-        xhr.onerror = () => { server.set(false); reject(new ApiError(0, "Can't reach your Memory Search server")); };
+        xhr.onerror = () => { server.set(false); reject(new ApiError(0, "server.offline")); };
         xhr.send(fd);
       };
       send(true);

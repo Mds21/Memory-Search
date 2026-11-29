@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import re
 
-_FILLER = r"(?:\s+(?:there|again|smriti|memory search|bot|buddy|friend|so much|a lot|very much|ji|sir|ma'?am))*"
+_FILLER = r"(?:\s+(?:there|again|enqora|smriti|memory search|bot|buddy|friend|so much|a lot|very much|ji|sir|ma'?am))*"
 PATTERNS: list[tuple[str, re.Pattern]] = [(k, re.compile(rf"^(?:{p}){_FILLER}$", re.I)) for k, p in [
     ("greet", r"hi+|hello+|hey+|hiya|yo|hola|namaste|namaskar|namaskaram|vanakkam|good\s+(?:morning|afternoon|evening|day)"
               r"|नमस्ते|नमस्कार|हैलो|வணக்கம்|ஹலோ|buenos\s+d[ií]as|buenas(?:\s+(?:tardes|noches))?"),
@@ -16,7 +16,7 @@ PATTERNS: list[tuple[str, re.Pattern]] = [(k, re.compile(rf"^(?:{p}){_FILLER}$",
     ("identity", r"who\s+(?:are|r)\s+(?:you|u)|what\s+(?:are|r)\s+(?:you|u)|what'?s\s+your\s+name|your\s+name|are\s+you\s+(?:a\s+)?(?:bot|ai|human|real)"
                  r"|tum\s+kaun\s+ho|aap\s+kaun\s+hain|तुम\s+कौन\s+हो|आप\s+कौन\s+हैं|நீ\s+யார்|qui[eé]n\s+eres"),
     ("help", r"help|what\s+can\s+(?:you|u)\s+do|what\s+do\s+(?:you|u)\s+do|how\s+(?:do|does)\s+(?:this|it|you)\s+work|how\s+(?:do\s+i|to)\s+use\s+(?:this|it|you)"
-             r"|what\s+is\s+(?:this|smriti|memory\s+search)|what\s+can\s+i\s+(?:ask|search)|tum\s+kya\s+kar\s+sakte\s+ho|आप\s+क्या\s+कर\s+सकते\s+हैं|qu[eé]\s+puedes\s+hacer"),
+             r"|what\s+is\s+(?:this|enqora|smriti|memory\s+search)|what\s+can\s+i\s+(?:ask|search)|tum\s+kya\s+kar\s+sakte\s+ho|आप\s+क्या\s+कर\s+सकते\s+हैं|qu[eé]\s+puedes\s+hacer"),
 ]]
 
 _PUNCT = re.compile(r"[\s!?.,;:~*\"()\[\]{}…।]+")  # apostrophes stay: "what's", "how's"
@@ -41,19 +41,19 @@ EXAMPLES = 'Try "beach photos from Goa" or "what does my rental agreement say ab
 
 REPLIES = {
     "en": {
-        "greet": "Hi{name}! I'm Memory Search, your personal memory assistant. What would you like to find today? " + EXAMPLES,
+        "greet": "Hi{name}! I'm Enqora, your personal memory assistant. What would you like to find today? " + EXAMPLES,
         "how": "I'm doing well, thanks for asking. What would you like to find in your library today?",
         "thanks": "You're welcome. Is there anything else you'd like me to find?",
         "bye": "Bye for now{name}. Your library will be right here when you need it.",
-        "identity": "I'm Memory Search, your personal memory assistant. " + CAN_DO,
+        "identity": "I'm Enqora, your personal memory assistant. " + CAN_DO,
         "help": CAN_DO + " " + EXAMPLES,
     },
     "hi": {
-        "greet": "नमस्ते{name}! मैं Memory Search हूँ, आपका निजी मेमोरी असिस्टेंट। आज आप क्या ढूँढना चाहेंगे? जैसे \"गोवा की बीच फ़ोटो\" या \"मेरे किराये के अनुबंध में जमा राशि कितनी है?\"",
+        "greet": "नमस्ते{name}! मैं Enqora हूँ, आपका निजी मेमोरी असिस्टेंट। आज आप क्या ढूँढना चाहेंगे? जैसे \"गोवा की बीच फ़ोटो\" या \"मेरे किराये के अनुबंध में जमा राशि कितनी है?\"",
         "how": "मैं ठीक हूँ, पूछने के लिए धन्यवाद। आज आप अपनी लाइब्रेरी में क्या ढूँढना चाहेंगे?",
         "thanks": "आपका स्वागत है। क्या मैं कुछ और ढूँढूँ?",
         "bye": "फिर मिलेंगे{name}। आपकी लाइब्रेरी यहीं रहेगी।",
-        "identity": "मैं Memory Search हूँ, आपका निजी मेमोरी असिस्टेंट। मैं आपकी फ़ोटो, वीडियो और दस्तावेज़ उनके वर्णन से ढूँढता हूँ और आपकी फ़ाइलों में लिखी बातों के बारे में सवालों के जवाब देता हूँ। मैं सिर्फ़ आपकी अपनी लाइब्रेरी की फ़ाइलों के साथ काम करता हूँ।",
+        "identity": "मैं Enqora हूँ, आपका निजी मेमोरी असिस्टेंट। मैं आपकी फ़ोटो, वीडियो और दस्तावेज़ उनके वर्णन से ढूँढता हूँ और आपकी फ़ाइलों में लिखी बातों के बारे में सवालों के जवाब देता हूँ। मैं सिर्फ़ आपकी अपनी लाइब्रेरी की फ़ाइलों के साथ काम करता हूँ।",
         "help": "मैं आपकी फ़ोटो, वीडियो और दस्तावेज़ उनके वर्णन से ढूँढता हूँ और आपकी फ़ाइलों के बारे में सवालों के जवाब देता हूँ, सही पेज या पल के लिंक के साथ। जैसे \"गोवा की बीच फ़ोटो\" लिखकर देखें।",
     },
 }

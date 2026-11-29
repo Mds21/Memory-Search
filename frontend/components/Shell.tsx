@@ -7,7 +7,6 @@ import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { useUploads } from "@/lib/uploads";
 import LanguageSwitcher from "./LanguageSwitcher";
-import FitText from "./FitText";
 import { Wordmark } from "./Logo";
 import ThemeButton from "./ThemeButton";
 import { Spinner } from "./ui";
@@ -16,6 +15,12 @@ const NAV = [
   { href: "/", key: "nav.home" }, { href: "/moments", key: "nav.moments" }, { href: "/search", key: "nav.chat" }, { href: "/library", key: "nav.library" },
   { href: "/timeline", key: "nav.timeline" }, { href: "/map", key: "nav.map" },
   { href: "/collections", key: "nav.collections" }, { href: "/uploads", key: "nav.uploads" },
+];
+/** Footer: every page, grouped by what people come to do. */
+const FOOTER = [
+  { key: "footer.find", links: [{ href: "/", key: "nav.home" }, { href: "/search", key: "nav.chat" }, { href: "/moments", key: "nav.moments" }] },
+  { key: "footer.browse", links: [{ href: "/library", key: "nav.library" }, { href: "/timeline", key: "nav.timeline" }, { href: "/map", key: "nav.map" }, { href: "/collections", key: "nav.collections" }] },
+  { key: "footer.account", links: [{ href: "/uploads", key: "nav.uploads" }, { href: "/settings", key: "nav.settings" }] },
 ];
 /** Phones: the five places people go most, always one tap away at the bottom of the screen. */
 const TABS = [
@@ -46,7 +51,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     const key = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
       if (e.key === "Escape") setMenu(false);
-      if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName) && !el.isContentEditable) { e.preventDefault(); if (path !== "/search" && path !== "/") router.push("/search"); setTimeout(() => window.dispatchEvent(new Event("smriti:focus-search")), 50); }
+      if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName) && !el.isContentEditable) { e.preventDefault(); if (path !== "/search" && path !== "/") router.push("/search"); setTimeout(() => window.dispatchEvent(new Event("enqora:focus-search")), 50); }
     };
     window.addEventListener("dragenter", enter); window.addEventListener("dragleave", leave); window.addEventListener("dragover", over); window.addEventListener("drop", drop); window.addEventListener("keydown", key);
     return () => { window.removeEventListener("dragenter", enter); window.removeEventListener("dragleave", leave); window.removeEventListener("dragover", over); window.removeEventListener("drop", drop); window.removeEventListener("keydown", key); };
@@ -59,8 +64,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-paper-line/70 bg-paper/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-4 sm:px-8">
-          <Link href="/" aria-label="Smriti home" className="shrink-0 text-ink"><Wordmark size={26} /></Link>
-          <nav className="ml-auto hidden items-center gap-7 lg:flex" aria-label="Main">
+          <Link href="/" aria-label={t("a11y.home")} className="shrink-0 text-ink"><Wordmark size={26} /></Link>
+          <nav className="ml-auto hidden items-center gap-6 whitespace-nowrap xl:flex" aria-label={t("a11y.main")}>
             {NAV.map(({ href, key }) => {
               const on = active(href);
               return (
@@ -72,19 +77,19 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 </Link>);
             })}
           </nav>
-          <div className="ml-auto flex items-center gap-1 lg:ml-2 lg:border-l lg:border-paper-line lg:pl-4">
+          <div className="ml-auto flex items-center gap-1 xl:ml-2 xl:border-l xl:border-paper-line xl:pl-4">
             <ThemeButton />
             <Link href="/settings" className={`btn-ghost !h-9 !w-9 !p-0 ${active("/settings") ? "!text-ink" : ""}`} aria-label={t("nav.settings")} title={`${user.display_name || ""} · ${user.email}`}><Settings className="h-4 w-4" strokeWidth={1.5} /></Link>
-            <button onClick={logout} className="btn-ghost hidden !h-9 !w-9 !p-0 lg:inline-flex" aria-label={t("nav.signOut")} title={t("nav.signOut")}><LogOut className="h-4 w-4" strokeWidth={1.5} /></button>
-            <button onClick={() => setMenu(true)} className="btn-ghost !h-9 !w-9 !p-0 lg:hidden" aria-label="Menu" aria-expanded={menu}><Menu className="h-5 w-5" strokeWidth={1.5} /></button>
+            <button onClick={logout} className="btn-ghost hidden !h-9 !w-9 !p-0 xl:inline-flex" aria-label={t("nav.signOut")} title={t("nav.signOut")}><LogOut className="h-4 w-4" strokeWidth={1.5} /></button>
+            <button onClick={() => setMenu(true)} className="btn-ghost !h-9 !w-9 !p-0 xl:hidden" aria-label={t("a11y.menu")} aria-expanded={menu}><Menu className="h-5 w-5" strokeWidth={1.5} /></button>
           </div>
         </div>
       </header>
 
       {menu && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-paper px-6 py-5 lg:hidden" role="dialog" aria-modal aria-label="Menu">
-          <div className="flex items-center justify-between"><Wordmark size={26} /><button onClick={() => setMenu(false)} className="btn-ghost !h-9 !w-9 !p-0" aria-label="Close menu"><X className="h-5 w-5" strokeWidth={1.5} /></button></div>
-          <nav className="mt-12 flex flex-col gap-1" aria-label="Main">
+        <div className="fixed inset-0 z-50 flex flex-col bg-paper px-6 py-5 xl:hidden" role="dialog" aria-modal aria-label={t("a11y.menu")}>
+          <div className="flex items-center justify-between"><Wordmark size={26} /><button onClick={() => setMenu(false)} className="btn-ghost !h-9 !w-9 !p-0" aria-label={t("a11y.closeMenu")}><X className="h-5 w-5" strokeWidth={1.5} /></button></div>
+          <nav className="mt-12 flex flex-col gap-1" aria-label={t("a11y.main")}>
             {[...NAV, { href: "/settings", key: "nav.settings" }].map(({ href, key }, i) => (
               <Link key={href} href={href} style={{ animationDelay: `${i * 40}ms` }}
                 className={`flex animate-rise items-center gap-4 py-2.5 font-display text-[26px] font-semibold tracking-display ${active(href) ? "text-ink" : "text-ink-mute"}`}>
@@ -99,7 +104,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">{children}</main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-paper-line/70 bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Main">
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-paper-line/70 bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label={t("a11y.main")}>
         <div className="mx-auto grid h-16 max-w-md grid-cols-5">
           {TABS.map(({ href, key, Icon }) => {
             const on = active(href);
@@ -108,7 +113,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 className={`relative flex flex-col items-center justify-center gap-1 text-[10px] font-medium uppercase tracking-[0.08em] transition-colors ${on ? "text-ink" : "text-ink-mute active:text-ink"}`}>
                 <span className={`flex h-8 w-12 items-center justify-center transition-colors ${on ? "bg-tide-soft text-tide" : ""}`}>
                   <Icon className="h-[19px] w-[19px]" strokeWidth={on ? 2 : 1.6} /></span>
-                {t(key)}
+                <span className="block max-w-full truncate px-0.5">{t(key)}</span>
                 {href === "/uploads" && busy > 0 && <span className="absolute right-3 top-1.5 min-w-[1.1rem] bg-tide px-1 text-center text-[10px] tabular-nums text-night">{busy}</span>}
               </Link>);
           })}
@@ -116,14 +121,29 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <footer className={`hidden border-t border-paper-line/70 ${path.startsWith("/search") ? "" : "lg:block"}`}>
-        <div className="mx-auto grid max-w-[1440px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-10 px-8 py-12">
-          <nav className="flex flex-col gap-2" aria-label="Footer">
-            {[{ href: "/moments", key: "nav.moments" }, { href: "/search", key: "nav.chat" }, { href: "/uploads", key: "nav.uploads" }].map(({ href, key }) => (
-              <Link key={href} href={href} className="text-[13px] font-semibold uppercase tracking-label text-ink-soft underline underline-offset-4 hover:text-ink">{t(key)}</Link>))}
-          </nav>
-          <FitText max={170} fill={0.9} className="select-none px-[0.06em] text-center font-script font-normal leading-[1.2] text-ink/[0.22]">Smriti</FitText>
-          <div className="flex flex-col items-end gap-3"><LanguageSwitcher /><ThemeButton /></div>
-          <p className="col-span-3 text-center text-[11px] font-semibold uppercase tracking-label text-ink-mute">© Smriti <span className="px-1.5 text-ink-faint">/</span> your files stay on your own server</p>
+        <div className="mx-auto grid max-w-[1440px] grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))] gap-10 px-8 pb-8 pt-14">
+          <div className="max-w-xs">
+            <Wordmark size={26} />
+            <p className="mt-4 text-[14px] leading-relaxed text-ink-soft">{t("auth.tagline")}.</p>
+            <div className="mt-6 flex items-center gap-2"><LanguageSwitcher /><ThemeButton /></div>
+          </div>
+          {FOOTER.map((col) => (
+            <nav key={col.key} aria-label={t(col.key)}>
+              <p className="label mb-4">{t(col.key)}</p>
+              <ul className="space-y-2.5">
+                {col.links.map(({ href, key }) => (
+                  <li key={href}>
+                    <Link href={href} aria-current={active(href) ? "page" : undefined}
+                      className={`text-[14px] transition-colors ${active(href) ? "font-semibold text-ink" : "text-ink-soft hover:text-ink"}`}>{t(key)}</Link>
+                  </li>))}
+                {col.key === "footer.account" && (
+                  <li><button onClick={logout} className="text-[14px] text-ink-soft transition-colors hover:text-ink">{t("nav.signOut")}</button></li>)}
+              </ul>
+            </nav>))}
+        </div>
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 border-t border-paper-line/70 px-8 py-5 text-[12px] text-ink-mute">
+          <span>© {new Date().getFullYear()} Enqora</span>
+          <span>{t("footer.private")}</span>
         </div>
       </footer>
 
@@ -133,7 +153,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </div>)}
 
       <div className="pointer-events-none fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-[60] flex flex-col gap-2 lg:bottom-6" aria-live="polite">
-        {toasts.map((x) => (<div key={x.id} className={`pointer-events-auto max-w-sm animate-rise rounded px-4 py-3 text-[13px] shadow-lift ${x.kind === "error" ? "bg-danger text-white" : "bg-night text-white"}`}>{x.msg}</div>))}
+        {toasts.map((x) => (<div key={x.id} className={`pointer-events-auto max-w-sm animate-rise rounded px-4 py-3 text-[13px] shadow-lift ${x.kind === "error" ? "bg-danger text-white" : "bg-night text-white"}`}>{t(x.msg)}</div>))}
       </div>
     </div>
   );

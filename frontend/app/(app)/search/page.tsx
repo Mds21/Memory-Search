@@ -10,6 +10,7 @@ import FeedbackButtons from "@/components/FeedbackButtons";
 import QueryChips from "@/components/QueryChips";
 import { RecentChatsList, useChats } from "@/components/RecentChats";
 import RichText from "@/components/RichText";
+import ThinkingLine from "@/components/ThinkingLine";
 import { Empty, GridSkeleton, Spinner } from "@/components/ui";
 import { assetHref, useViewer } from "@/components/useViewer";
 import { api, chatStream, emptyUnlessOffline } from "@/lib/api";
@@ -25,13 +26,6 @@ interface Msg {
 }
 
 const cleanText = (s: string) => s.replace(/\s*\[(?:the\s+)?library[_ ]overview\]/gi, "");
-
-function Typing() {
-  return (
-    <span className="inline-flex items-center gap-1 py-2" aria-label="…">
-      {[0, 150, 300].map((d) => <span key={d} className="h-1.5 w-1.5 animate-pulse bg-ink-mute" style={{ animationDelay: `${d}ms` }} />)}
-    </span>);
-}
 
 function SearchView() {
   const { t } = useI18n();
@@ -156,7 +150,7 @@ function SearchView() {
           <p className="label">{t("chat.allMatches")}</p>
           <QueryChips parsed={parsed} onChange={applyChips} />
           <div className="flex items-center justify-between font-mono text-xs tabular-nums text-ink-mute">
-            <span>{results ? `${count} ${count === 1 ? t("search.matches").replace(/^matches$/, "match") : t("search.matches")}${meta ? ` · ${meta.took} ms` : ""}` : t("search.thinking")}</span>
+            <span>{results ? `${count} ${count === 1 ? t("search.matches").replace(/^matches$/, "match") : t("search.matches")}${meta ? ` · ${meta.took} ms` : ""}` : <ThinkingLine ask={lastQuery.current} compact />}</span>
             <button className="btn-ghost font-sans" onClick={save}><Bookmark className="h-4 w-4" strokeWidth={1.75} />{t("search.save")}</button>
           </div>
         </div>)}
@@ -211,9 +205,9 @@ function SearchView() {
                 <div key={m.id} className="flex gap-3">
                   <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center bg-ink text-paper" aria-hidden><Sparkles className="h-3.5 w-3.5" strokeWidth={2} /></span>
                   <div className="min-w-0 flex-1 text-[15px] leading-relaxed text-ink sm:text-[14px]">
-                    {m.streaming && !m.text ? <Typing /> : m.error ? (
+                    {m.streaming && !m.text ? <ThinkingLine ask={m.ask} /> : m.error ? (
                       <div className="rounded-xl border border-danger/30 bg-danger-soft px-4 py-3 text-danger">
-                        <p>{m.text || t("common.error")}</p>
+                        <p>{m.text ? t(m.text) : t("common.error")}</p>
                         {m.ask && <button className="btn-ghost -ml-2 mt-1 !h-8 text-danger" onClick={() => send(m.ask!)}><RotateCcw className="h-3.5 w-3.5" />{t("chat.retry")}</button>}
                       </div>
                     ) : <RichText text={cleanText(m.text)} cite={citeLink(m)} />}

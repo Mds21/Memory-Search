@@ -23,7 +23,7 @@ def office_files():
     from pptx.enum.chart import XL_CHART_TYPE
     from pptx.util import Inches
 
-    d = Path(tempfile.mkdtemp(prefix="smriti_office_"))
+    d = Path(tempfile.mkdtemp(prefix="enqora_office_"))
 
     prs = Presentation()
     s1 = prs.slides.add_slide(prs.slide_layouts[5])
