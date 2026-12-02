@@ -1,0 +1,13 @@
+{
+  "name": "Enqora backend",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": { "ghcr.io/devcontainers/features/github-cli:1": {} },
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "onCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "Enqora API", "onAutoForward": "silent" } },
+  "secrets": {
+    "GROQ_API_KEY": { "description": "Groq key for chat answers. Without it, chat falls back to quoting your files." }
+  }
+}
