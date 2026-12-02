@@ -3,6 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/../backend"
 
+# The base image lists a Yarn package source whose signing key is missing, which fails the whole update. Not needed here.
+sudo find /etc/apt/sources.list.d -name '*yarn*' -delete
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends ffmpeg poppler-utils tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin \
   tesseract-ocr-mar tesseract-ocr-tam tesseract-ocr-spa libgl1 libglib2.0-0
